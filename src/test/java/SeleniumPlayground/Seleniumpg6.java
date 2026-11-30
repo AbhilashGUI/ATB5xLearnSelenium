@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -38,7 +39,7 @@ public class Seleniumpg6 {
     }
 
     @Test(groups = "QA")
-    @Description("Verify the same in other browser")
+    @Description("Verify the same in chrome browser")
     public void readonlyinputfield()
     {
         WebDriver driver=new ChromeDriver();
@@ -61,4 +62,23 @@ public class Seleniumpg6 {
         Assert.assertTrue(messagecheck.isDisplayed());
         driver.quit();
     }
+
+
+    @Test(groups = "QA")
+    @Description("Verify the same in firefox browser")
+    public void readonly()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/input-fields");
+        driver.manage().window().maximize();
+
+//<input id="readonlyInput" data-testid="input-readonly" type="text" class="input-fields-module__pJ4Qbq__practiceInput input-fields-module__pJ4Qbq__inputReadonly" readonly="" aria-label="Readonly input" value="Read-only content">
+        WebElement readonlyfield=driver.findElement(By.id("readonlyInput"));
+        String text=readonlyfield.getAttribute("readonly");
+        System.out.println(text);
+
+        driver.quit();
+
+    }
+
 }

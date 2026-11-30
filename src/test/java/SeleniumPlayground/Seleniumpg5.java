@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -61,6 +62,22 @@ public class Seleniumpg5 {
 
         WebElement messagecheck=driver.findElement(By.xpath("//span[@id='result-s05']"));
         Assert.assertTrue(messagecheck.isDisplayed());
+        driver.quit();
+    }
+
+    @Test(groups = "QA")
+    @Description("Verify the same in firefox browser")
+    public void disabledfield()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/input-fields");
+        driver.manage().window().maximize();
+
+        //<input id="disabledInput" data-testid="input-disabled" type="text" class="input-fields-module__pJ4Qbq__practiceInput" disabled="" aria-label="Disabled input" value="You can't type here">
+        WebElement inputfield=driver.findElement(By.id("disabledInput"));
+        boolean disabled=inputfield.isEnabled();
+        System.out.println(disabled);
+
         driver.quit();
     }
 

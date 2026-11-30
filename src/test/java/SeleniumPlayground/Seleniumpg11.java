@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -35,7 +36,7 @@ public class Seleniumpg11 {
     }
 
     @Test(groups = "QA")
-    @Description("Verify the same in other browser")
+    @Description("Verify the same in chrome browser")
     public void  disabledbutton() throws InterruptedException {
         WebDriver driver=new ChromeDriver();
         driver.get("https://qaplayground.com/practice/buttons");
@@ -61,4 +62,23 @@ public class Seleniumpg11 {
         driver.quit();
 
     }
+
+    @Test
+    @Description("Verify the same in the firefox browser")
+    public void disable() {
+        WebDriver driver = new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/buttons");
+        driver.manage().window().maximize();
+
+        //<button id="disabledBtn" data-testid="btn-disabled" class="buttons-module___Eoq3G__practiceBtn buttons-module___Eoq3G__btnDisabled" disabled="">Disabled</button>
+
+        WebElement disbalecheck = driver.findElement(By.id("disabledBtn"));
+        boolean disabled = disbalecheck.isEnabled();
+        System.out.println(disabled);
+
+        Assert.assertFalse(disbalecheck.isEnabled());
+        driver.quit();
+
+    }
+
 }
