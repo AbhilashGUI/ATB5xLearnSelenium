@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg36 {
 
@@ -41,7 +46,7 @@ public class Seleniumpg36 {
     }
 
     @Test(groups = "QA")
-    @Description("Verify the same in other browser")
+    @Description("Verify the same in chrome browser")
     public void simplemodal()
     {
         WebDriver driver=new ChromeDriver();
@@ -71,6 +76,39 @@ public class Seleniumpg36 {
         Assert.assertEquals(messagecheck.getText(),"Closed");
 
         driver.quit();
+
+
+    }
+
+    @Test
+    @Description("Verify the same in firefox browser")
+    public void openmodal()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/modals");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<button class="flex h-9 items-center justify-center rounded-md bg-blue-600 px-4 text-sm font-medium text-white hover:bg-blue-700" data-testid="btn-open-simple-modal">Open Simple Modal</button>
+
+        WebElement openmodal=driver.findElement(By.xpath("//button[@data-testid='btn-open-simple-modal']"));
+        openmodal.click();
+
+        //<div class="modals-module__uJEcWG__modalContent" role="dialog" data-testid="modal-simple"><div class="mb-4 flex items-center justify-between"><h3 class="text-lg font-semibold">Simple Modal</h3><button data-testid="btn-close-simple-modal" class="rounded p-1 hover:bg-gray-100" aria-label="Close modal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><p class="mb-6 text-sm text-gray-600">This is a beginner-friendly modal with stable locators.</p><div class="flex justify-end"><button data-testid="btn-confirm-simple-modal" class="h-9 rounded bg-blue-600 px-4 text-sm font-medium text-white hover:bg-blue-700">Confirm</button></div></div>
+        WebElement modal=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@data-testid='modal-simple']")));
+        Assert.assertTrue(modal.isDisplayed(),"Simple modal is displayed");
+
+        //<button data-testid="btn-close-simple-modal" class="rounded p-1 hover:bg-gray-100" aria-label="Close modal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+
+        WebElement closemodal=driver.findElement(By.xpath("//button[@data-testid='btn-close-simple-modal']"));
+        closemodal.click();
+
+        //<div class="modals-module__uJEcWG__modalContent" role="dialog" data-testid="modal-simple"><div class="mb-4 flex items-center justify-between"><h3 class="text-lg font-semibold">Simple Modal</h3><button data-testid="btn-close-simple-modal" class="rounded p-1 hover:bg-gray-100" aria-label="Close modal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><p class="mb-6 text-sm text-gray-600">This is a beginner-friendly modal with stable locators.</p><div class="flex justify-end"><button data-testid="btn-confirm-simple-modal" class="h-9 rounded bg-blue-600 px-4 text-sm font-medium text-white hover:bg-blue-700">Confirm</button></div></div>
+
+       wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@data-testid='modal-simple']")));
+       System.out.println("Modal closed successfully");
+       driver.quit();
 
 
     }

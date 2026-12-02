@@ -7,8 +7,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg34 {
 
@@ -59,9 +63,14 @@ public class Seleniumpg34 {
             driver.manage().window().maximize();
 
             //<a id="link-text-anchor" data-testid="link-text-anchor" class="w-fit text-sm text-blue-700 underline dark:text-blue-400" href="#anchor-target">Links Anchor Text — Test Cases TC09</a>
-     WebElement anchortext=driver.findElement(By.xpath("//a[normalize-space()='Links Anchor Text — Test Cases TC09']"));
-    String testid=anchortext.getAttribute("data-testid");
-    System.out.println("Test data: "+testid);
-    driver.quit();
+     WebElement anchortext=driver.findElement(By.xpath("//a[@data-testid='link-text-anchor']"));
+     anchortext.click();
+
+     WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+     wait.until(ExpectedConditions.urlContains("#anchor-target"));
+     String currenturl=driver.getCurrentUrl();
+     System.out.println("Current URL:"+currenturl);
+     Assert.assertTrue(currenturl.contains("#anchor-target"));
+     driver.quit();
         }
 }

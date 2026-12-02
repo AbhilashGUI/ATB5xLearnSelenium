@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg32 {
 
@@ -61,4 +66,46 @@ public class Seleniumpg32 {
     Assert.assertEquals(messagecheck.getText(),"Clicked Iron Man image link");
     driver.quit();
     }
+
+
+
+    @Test
+    @Description("Verify the links")
+    public void imagelink()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/links");
+        driver.manage().window().maximize();
+
+
+        String parentwindow=driver.getWindowHandle();
+
+        //<a href="https://ashisheditz.com/?s=iron+man" target="_blank" rel="noopener noreferrer" id="link-image-ironman" data-testid="link-image-ironman" aria-label="Iron Man image link"><img src="https://ashisheditz.com/wp-content/uploads/2023/10/4k-iron-man-wallpaper.jpg" class="h-14 w-20 rounded object-cover shadow" alt="Iron Man" width="80"></a>
+
+        WebElement imagelink=driver.findElement(By.xpath("//a[@data-testid='link-image-ironman']"));
+
+       Assert.assertEquals(imagelink.getAttribute("target"),"_blank");
+       imagelink.click();
+
+       WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
+
+       //wait.until(ExpectedConditions.numberOfWindowsToBe(2));
+
+       for (String secondwindow: driver.getWindowHandles())
+       {
+           if(!secondwindow.equals(parentwindow))
+           {
+               driver.switchTo().window(secondwindow);
+               break;
+           }
+       }
+       wait.until(ExpectedConditions.urlContains("ashisheditz.com"));
+
+       String updatedurl=driver.getCurrentUrl();
+       System.out.println("New tab url: "+updatedurl);
+       driver.quit();
+
+    }
+
+
 }

@@ -4,6 +4,7 @@ import io.qameta.allure.Description;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -44,5 +45,34 @@ public class Seleniumpg47 {
         driver.quit();
 
 
+    }
+
+    @Test
+    @Description("Verify the same in chrome browser")
+    public void opennotification()
+    {
+        WebDriver driver=new ChromeDriver();
+        driver.get("https://qaplayground.com/practice/alerts-dialogs");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
+        //<button type="button" data-testid="open-notification-dialog" class="alerts-dialogs-module__nGvyEG__triggerBtn alerts-dialogs-module__nGvyEG__triggerBtnNeutral">Open Notification</button>
+        WebElement notificationbutton=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='open-notification-dialog']")));
+        notificationbutton.click();
+
+        //<div role="dialog" aria-modal="true" aria-labelledby="notif-dialog-title" data-testid="system-notification-dialog" data-dialog-type="notification" class="alerts-dialogs-module__nGvyEG__dialogBackdrop"><div class="alerts-dialogs-module__nGvyEG__dialogBox"><div class="alerts-dialogs-module__nGvyEG__dialogHeader"><h2 id="notif-dialog-title" class="alerts-dialogs-module__nGvyEG__dialogTitle">Maintenance Window</h2></div><div class="alerts-dialogs-module__nGvyEG__dialogBody"><span class="alerts-dialogs-module__nGvyEG__dialogBadge alerts-dialogs-module__nGvyEG__dialogBadgeScheduled">Scheduled</span><p class="alerts-dialogs-module__nGvyEG__dialogBodyText">Service will be offline from Sunday 3:00–5:00 AM UTC. Please plan accordingly and save any active work before the window begins.</p></div><div class="alerts-dialogs-module__nGvyEG__dialogActions"><button type="button" data-testid="notif-ack-btn" class="alerts-dialogs-module__nGvyEG__btnConfirm">Got It</button></div></div></div>
+
+        WebElement dialog=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@data-testid='system-notification-dialog']")));
+        Assert.assertTrue(dialog.isDisplayed());
+
+        //<div class="alerts-dialogs-module__nGvyEG__dialogBox"><div class="alerts-dialogs-module__nGvyEG__dialogHeader"><h2 id="notif-dialog-title" class="alerts-dialogs-module__nGvyEG__dialogTitle">Maintenance Window</h2></div><div class="alerts-dialogs-module__nGvyEG__dialogBody"><span class="alerts-dialogs-module__nGvyEG__dialogBadge alerts-dialogs-module__nGvyEG__dialogBadgeScheduled">Scheduled</span><p class="alerts-dialogs-module__nGvyEG__dialogBodyText">Service will be offline from Sunday 3:00–5:00 AM UTC. Please plan accordingly and save any active work before the window begins.</p></div><div class="alerts-dialogs-module__nGvyEG__dialogActions"><button type="button" data-testid="notif-ack-btn" class="alerts-dialogs-module__nGvyEG__btnConfirm">Got It</button></div></div>
+        WebElement heading=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//h2[normalize-space()='Maintenance Window']")));
+        Assert.assertTrue(heading.isDisplayed());
+        Assert.assertEquals(heading.getText(),"Maintenance Window");
+
+
+        WebElement bodytext=dialog.findElement(By.xpath(".//*[contains(normalize-space(),'Sunday')]"));
+        Assert.assertTrue(bodytext.getText().contains("Sunday"));
+        driver.quit();
     }
 }

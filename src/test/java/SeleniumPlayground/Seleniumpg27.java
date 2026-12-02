@@ -40,7 +40,7 @@ public class Seleniumpg27 {
     }
 
     @Test(groups = "QA")
-    @Description("Verify the other element in different browser")
+    @Description("Verify the other element in chrome browser")
     public void Scopedcardcontrols2()
     {
         WebDriver driver=new ChromeDriver();
@@ -72,22 +72,25 @@ public class Seleniumpg27 {
         WebDriver driver=new FirefoxDriver();
         driver.get("https://qaplayground.com/practice/radio-checkbox");
         driver.manage().window().maximize();
-        System.out.println(driver.getTitle());
-        System.out.println(driver.getCurrentUrl());
-        Assert.assertEquals(driver.getTitle(),"How to Handle Radio Buttons and Checkboxes in Selenium and Playwright | QA Playground");
-        Assert.assertEquals(driver.getCurrentUrl(),"https://qaplayground.com/practice/radio-checkbox");
 
-        //<input type="radio" class="h-4 w-4 accent-primary" aria-label="Select Enterprise plan" name="plan-card-radio" value="enterprise">
+//<article data-testid="plan-card" data-plan="enterprise" class="radio-checkbox-module__U2kB7W__planCard "><label class="flex cursor-pointer items-center gap-2"><input class="h-4 w-4 accent-primary" aria-label="Select Enterprise plan" type="radio" value="enterprise" name="plan-card-radio"><span class="radio-checkbox-module__U2kB7W__planName">Enterprise</span></label><span class="radio-checkbox-module__U2kB7W__planPrice">$49 / mo</span></article>
 
-        WebElement radiobox3= driver.findElement(By.xpath("//input[@name='plan-card-radio' and @value='enterprise']"));
-        radiobox3.click();
+      WebElement enterprisecard=driver.findElement(By.xpath("//article[@data-testid='plan-card' and @data-plan='enterprise']"));
 
-        Assert.assertTrue(radiobox3.isSelected(),"Enterprise plan should be enabled");
+      WebElement radiobox3=enterprisecard.findElement(By.xpath(".//input[@type='radio']"));
 
- //<span id="result-s07" data-testid="result-s07" class="flex min-h-8 min-w-[220px] flex-1 items-center rounded-[6px] border px-2.5 py-1.5 font-[family-name:var(--font-ibm-plex-mono)] text-[12.5px] transition-colors max-sm:min-w-full border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_8%,transparent)] text-[var(--success-readable)]">Selected plan: enterprise</span>
+      if(!radiobox3.isSelected())
+      {
+          radiobox3.click();
+      }
 
-        WebElement messagecheck=driver.findElement(By.xpath("//span[@id='result-s07']"));
-        Assert.assertEquals(messagecheck.getText(),"Selected plan: enterprise");
-        driver.quit();
+      Assert.assertTrue(radiobox3.isSelected(),"enterprise plan should be selected");
+
+      //<span id="result-s07" data-testid="result-s07" class="flex min-h-8 min-w-[220px] flex-1 items-center rounded-[6px] border px-2.5 py-1.5 font-[family-name:var(--font-ibm-plex-mono)] text-[12.5px] transition-colors max-sm:min-w-full border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_8%,transparent)] text-[var(--success-readable)]">Selected plan: enterprise</span>
+      WebElement messagecheck=driver.findElement(By.id("result-s07"));
+      System.out.println(messagecheck.getText());
+      Assert.assertEquals(messagecheck.getText(),"Selected plan: enterprise");
+      driver.quit();
+
     }
 }

@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg29 {
 
@@ -64,5 +69,33 @@ public class Seleniumpg29 {
          System.out.println(driver.getCurrentUrl());
          driver.quit();
 
+    }
+
+    @Test
+    @Description("Verify the internal link in the firefox browser")
+    public void internallink()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/links");
+        driver.manage().window().maximize();
+
+        //<a id="link-internal-about" data-testid="link-internal-about" class="w-fit text-sm text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300" href="/about-us">About Us</a>
+        WebElement link2=driver.findElement(By.xpath("//a[@data-testid='link-internal-about']"));
+        String initialurl=driver.getCurrentUrl();
+
+        link2.click();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        wait.until(ExpectedConditions.not(ExpectedConditions.urlToBe(initialurl)));
+
+        System.out.println("Initial url: "+initialurl);
+
+        String updatedurl=driver.getCurrentUrl();
+
+        System.out.println("Updated url: "+updatedurl);
+
+        Assert.assertNotEquals(updatedurl,initialurl,"URL Should change after clicking about us");
+        driver.quit();
     }
 }

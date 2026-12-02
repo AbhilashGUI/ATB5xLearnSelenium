@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg38 {
 
@@ -43,7 +48,7 @@ public class Seleniumpg38 {
     }
 
     @Test(groups = "QA")
-    @Description("Verify the other window in different browser")
+    @Description("Verify the other window in chrome browser")
     public void dynamicidmodel()
     {
         WebDriver driver=new ChromeDriver();
@@ -69,6 +74,30 @@ public class Seleniumpg38 {
 
         driver.quit();
 
+
+
+    }
+
+    @Test
+    @Description("Verify the same in firefox browser")
+    public void dynamicmodel()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/modals");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<button class="flex h-9 items-center justify-center rounded-md bg-purple-600 px-4 text-sm font-medium text-white hover:bg-purple-700" data-testid="btn-open-dynamic-modal">Open Dynamic Modal</button>
+        WebElement button=driver.findElement(By.xpath("//button[@data-testid='btn-open-dynamic-modal']"));
+        button.click();
+
+        //<button id="confirm-modal-2336" class="h-9 rounded bg-purple-600 px-4 text-sm font-medium text-white hover:bg-purple-700">Confirm Action</button>
+        WebElement confirmbutton=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[starts-with(@id,'confirm-modal-')]")));
+        confirmbutton.click();
+
+        System.out.println("Confirm Action button clicked successfully");
+        driver.quit();
 
 
     }

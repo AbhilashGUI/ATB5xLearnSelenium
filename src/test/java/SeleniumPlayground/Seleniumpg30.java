@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -58,5 +59,24 @@ public class Seleniumpg30 {
         Assert.assertEquals(messagecheck.getText(),"Opened Course in new tab");
         driver.quit();
 
+    }
+
+
+    @Test
+    @Description("Verify the external link of the selenium notes in firefox browser")
+    public void externallink()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/links");
+        driver.manage().window().maximize();
+
+        //<a target="_blank" rel="noopener noreferrer" id="link-external-selenium" data-testid="link-external-selenium" class="w-fit text-sm text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300" href="https://www.javatpoint.com/selenium-tutorial">Selenium Automation Notes</a>
+        WebElement externallink=driver.findElement(By.xpath("//a[@data-testid='link-external-selenium']"));
+
+        String targetvalue= externallink.getAttribute("target");
+        System.out.println("Target attribute: "+targetvalue);
+
+        Assert.assertEquals(targetvalue,"_blank","External selenium link should open in new tab");
+        driver.quit();
     }
 }

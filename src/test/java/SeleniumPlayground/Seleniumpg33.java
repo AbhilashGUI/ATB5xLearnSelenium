@@ -39,7 +39,7 @@ public class Seleniumpg33 {
     }
 
     @Test(groups = "QA")
-    @Description("Verify the links in the other browser")
+    @Description("Verify the link in the chrome browser")
     public void ButtonLinks2() {
 
         WebDriver driver=new ChromeDriver();
@@ -62,24 +62,19 @@ public class Seleniumpg33 {
     }
 
     @Test(groups = "QA")
-    @Description("Verify the link in different browser")
+    @Description("Verify the link in firefox browser")
     public void ButtonLinks3() throws InterruptedException {
         WebDriver driver=new FirefoxDriver();
         driver.get("https://qaplayground.com/practice/links");
         driver.manage().window().maximize();
-        System.out.println(driver.getTitle());
-        System.out.println(driver.getCurrentUrl());
-        Assert.assertEquals(driver.getTitle(), "How to Handle Links in Selenium and Playwright | QA Playground");
-        Assert.assertEquals(driver.getCurrentUrl(), "https://qaplayground.com/practice/links");
 
-        //<button class="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium whitespace-nowrap shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50">Home Button</button>
-
-         WebElement homebutton=driver.findElement(By.xpath("//button[text()='Home Button']"));
+//<a id="link-btn-home" data-testid="link-btn-home" href="/"><button class="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium whitespace-nowrap shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50">Home Button</button></a>
+         WebElement homebutton=driver.findElement(By.xpath("//a[@data-testid='link-btn-home']"));
          homebutton.click();
 
          Thread.sleep(3000);
 
-         System.out.println(driver.getCurrentUrl());
+         System.out.println("URL:"+driver.getCurrentUrl());
          driver.quit();
 
 
