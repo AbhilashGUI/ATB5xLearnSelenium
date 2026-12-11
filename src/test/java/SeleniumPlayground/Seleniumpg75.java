@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg75 {
 
@@ -118,4 +123,32 @@ public class Seleniumpg75 {
 
     }
 
+    @Test
+    @Description("Verify sorting reset to source page when different page is active")
+    public void  pagesorting()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/data-table");
+        driver.manage().window().maximize();
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<button type="button" class="data-table-module__WJUPia__pgBtn" data-testid="pagination-page-3" aria-label="Page 3">3</button>
+        WebElement pagenavigation=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='pagination-page-3']")));
+        pagenavigation.click();
+
+       //<th scope="col" data-testid="col-book-name" data-col="book-name" data-sort="bookName" aria-sort="none" class="data-table-module__WJUPia__th data-table-module__WJUPia__thSortable" tabindex="0" role="columnheader"><span class="data-table-module__WJUPia__thContent">Book Name<span aria-hidden="true" class="data-table-module__WJUPia__sortNeutral">⇅</span></span></th>
+        WebElement coloumheader=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//th[@data-testid='col-book-name']")));
+        coloumheader.click();
+
+        //<button type="button" class="data-table-module__WJUPia__pgBtn data-table-module__WJUPia__pgBtnActive" data-testid="pagination-page-1" aria-label="Page 1" aria-current="page">1</button>
+        WebElement redirectingtopage1=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[@data-testid='pagination-page-1' and @aria-current='page']")));
+        Assert.assertTrue(redirectingtopage1.isDisplayed());
+        System.out.println(redirectingtopage1.getText());
+
+        driver.quit();
+
+    }
+
 }
+
+

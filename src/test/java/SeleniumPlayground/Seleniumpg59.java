@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg59
 {
@@ -85,6 +90,31 @@ public class Seleniumpg59
 
     }
 
+    @Test
+    @Description("Verify the same in Edge browser")
+    public void fromandto()
+    {
+        WebDriver driver=new EdgeDriver();
+        driver.get("https://qaplayground.com/practice/date-picker");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<input id="dp-range-start" data-testid="dp-range-start" class="h-9 rounded-md border border-input bg-background px-3 text-sm shadow-sm focus:ring-1 focus:ring-ring focus:outline-none" type="date" value="">
+        WebElement startdate=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@data-testid='dp-range-start']")));
+        startdate.sendKeys("05-12-2026");
+
+        //<input id="dp-range-end" data-testid="dp-range-end" class="h-9 rounded-md border border-input bg-background px-3 text-sm shadow-sm focus:ring-1 focus:ring-ring focus:outline-none" type="date" value="">
+        WebElement enddate=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@data-testid='dp-range-end']")));
+        enddate.sendKeys("10-12-2026");
+
+        //<span id="result-s04" data-testid="result-s04" class="flex min-h-8 min-w-[220px] flex-1 items-center rounded-[6px] border px-2.5 py-1.5 font-[family-name:var(--font-ibm-plex-mono)] text-[12.5px] transition-colors max-sm:min-w-full border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_8%,transparent)] text-[var(--success-readable)]">Range: 2026-12-05 → 2026-12-10</span>
+        WebElement messagecheck=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[@data-testid='result-s04']")));
+        System.out.println(messagecheck.getText());
+
+        Assert.assertTrue(messagecheck.isDisplayed());
+        driver.quit();
+    }
 
 
 }

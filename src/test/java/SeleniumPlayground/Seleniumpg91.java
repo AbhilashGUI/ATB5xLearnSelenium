@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg91 {
 
@@ -80,4 +85,39 @@ public class Seleniumpg91 {
         Assert.assertEquals(driver.getWindowHandles().size(),1,"Replicate window should be closed");
         driver.quit();
     }
+
+
+    @Test
+    @Description("Verify the hint based scenario")
+    public void closetab()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/tabs-windows");
+        driver.manage().window().maximize();
+
+        String originalwindow=driver.getWindowHandle();
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<a id="tw-close-tab-btn" data-testid="tw-close-tab-btn" href="/practice/tabs-windows" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1.5 rounded-md border border-input bg-background px-3 text-xs font-medium shadow-sm transition-colors hover:bg-accent">↗ Open Tab</a>
+        WebElement openandclose=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@data-testid='tw-close-tab-btn']")));
+        openandclose.click();
+
+        wait.until(ExpectedConditions.numberOfWindowsToBe(2));
+
+        for (String secondary:driver.getWindowHandles())
+        {
+            if (!secondary.equals(originalwindow))
+            {
+                driver.switchTo().window(secondary);
+            }
+        }
+        driver.close();
+
+        driver.switchTo().window(originalwindow);
+        int actualtabcount=driver.getWindowHandles().size();
+        Assert.assertEquals(actualtabcount,1,"Expected only original tab to open");
+        System.out.println("Remaining tabs: "+actualtabcount);
+        driver.quit();
+    }
+
 }

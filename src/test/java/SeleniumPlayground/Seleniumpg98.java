@@ -5,56 +5,93 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 import java.time.Duration;
 
 public class Seleniumpg98 {
 
     @Test
-    @Description("Verify the iFrames")
-    public void FormValidationInsideiframe()
-    {
-        WebDriver driver=new ChromeDriver();
+    @Description("Verify nested iframes- 2 levels deep")
+    public void Nestediframes() {
+        WebDriver driver = new EdgeDriver();
         driver.get("https://qaplayground.com/practice/iframes");
         driver.manage().window().maximize();
 
-        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        //name="validation-frame"
+        //[data-testid="iframe-outer"]
+        WebElement Outerframe = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//iframe[@data-testid='iframe-outer']")));
+        driver.switchTo().frame(Outerframe);
+        System.out.println("Switched to Outer Frame");
 
-        WebElement iframe=wait.until(ExpectedConditions.presenceOfElementLocated(By.name("validation-frame")));
-        driver.switchTo().frame(iframe);
+        //iframe[title="Inner Frame"]
+        WebElement innerframe = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//iframe[@title='Inner Frame']")));
+        driver.switchTo().frame(innerframe);
 
-        //<input type="text" id="val-name" data-testid="iframe-val-name" name="fullName" placeholder="Jane Smith" autocomplete="off">
-        WebElement fullname=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@placeholder='Jane Smith']")));
-        fullname.sendKeys("Abhilash");
+        //<input type="text" id="inner-secret-input" data-testid="iframe-inner-input" name="secret" placeholder="Enter secret code" autocomplete="off">
+        WebElement inputbox = driver.findElement(By.id("inner-secret-input"));
+        inputbox.sendKeys("Test");
 
-        //<input type="email" id="val-email" data-testid="iframe-val-email" name="email" placeholder="jane@example.com" autocomplete="off">
-        WebElement Emailaddres=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@data-testid='iframe-val-email']")));
-        Emailaddres.sendKeys("Testcheck@gmail.com");
-
-        //<input type="text" id="val-company" name="company" placeholder="Acme Corp" autocomplete="off">
-        WebElement Company=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@name='company']")));
-        Company.sendKeys("XYZ");
-
-        //<button id="iframe-val-submit" data-testid="iframe-val-submit" type="button" onclick="validate()">
-        //      Register
+        //<button id="inner-submit-btn" data-testid="iframe-inner-submit" type="button" onclick="handleSubmit()">
+        //      Unlock
         //    </button>
 
-        WebElement Registerbutton=wait.until(ExpectedConditions.elementToBeClickable(By.id("iframe-val-submit")));
-        Registerbutton.click();
+        WebElement unlockbutton = driver.findElement(By.id("inner-submit-btn"));
+        unlockbutton.click();
 
-
-        //<p id="form-success" class="visible">Registered successfully ✓</p>
-
-        WebElement result=wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("form-success")));
+        //<p id="inner-result" class="done">Unlocked with: Test ✓</p>
+        WebElement result = driver.findElement(By.id("inner-result"));
         System.out.println(result.getText());
-        Assert.assertTrue(result.isDisplayed(),"working as expected");
+        Assert.assertTrue(result.isEnabled());
+        driver.quit();
+
+    }
+
+    @Test
+    @Description("Verify the same scenario in different browser")
+    public void nestediframes() {
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://qaplayground.com/practice/iframes");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //iframe: [data-testid="iframe-outer"]
+
+        WebElement outerframe = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//iframe[@data-testid ='iframe-outer']")));
+        driver.switchTo().frame(outerframe);
+        System.out.println("Switched to Outer Frame");
+
+
+        //iframe[title="Inner Frame"]
+
+        WebElement innerframe = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//iframe[@title='Inner Frame']")));
+        driver.switchTo().frame(innerframe);
+
+        //<input type="text" id="inner-secret-input" data-testid="iframe-inner-input" name="secret" placeholder="Enter secret code" autocomplete="off">
+        WebElement inputbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@data-testid='iframe-inner-input']")));
+        inputbox.sendKeys("Unlock");
+
+        //<button id="inner-submit-btn" data-testid="iframe-inner-submit" type="button" onclick="handleSubmit()">
+        //      Unlock
+        //    </button>
+
+        WebElement unlockbutton = wait.until(ExpectedConditions.elementToBeClickable(By.id("inner-submit-btn")));
+        unlockbutton.click();
+
+
+        //<p id="inner-result" class="done">Unlocked with: Test ✓</p>
+        WebElement savedresult = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("inner-result")));
+        System.out.println(savedresult.getText());
         driver.switchTo().defaultContent();
+        System.out.println("Returned to main document");
         driver.quit();
     }
+
+
 }

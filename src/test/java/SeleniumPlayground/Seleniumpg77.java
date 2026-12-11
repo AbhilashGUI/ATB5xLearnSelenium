@@ -1,14 +1,20 @@
 package SeleniumPlayground;
 
 import io.qameta.allure.Description;
-import io.qameta.allure.Link;
+import io.qameta.allure.Severity;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.xml.IWeaveXml;
 
+import java.time.Duration;
 import java.util.List;
 
 public class Seleniumpg77 {
@@ -64,5 +70,41 @@ public class Seleniumpg77 {
         }
         driver.quit();
     }
-}
 
+
+    @Test
+    @Description("Verify add book dialog throws a validation errors withoug providing the mandatory fields")
+    public void validationcheck() {
+        WebDriver driver = new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/data-table");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<button type="button" data-testid="btn-add-book" aria-label="Add new book" class="data-table-module__WJUPia__btnAdd">+ Add Book</button>
+        WebElement addbook = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='btn-add-book']")));
+        addbook.click();
+
+        //<button type="button" data-testid="add-dialog-save" aria-label="Save new book" class="data-table-module__WJUPia__btnPrimary">Add Book</button>
+        WebElement addbookconfirm = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='add-dialog-save']")));
+        addbookconfirm.click();
+
+        //<span class="data-table-module__WJUPia__fieldError" data-testid="add-name-error">Book name is required</span>
+        String errortext = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@data-testid='add-name-error']"))).getText();
+        System.out.println(errortext);
+        Assert.assertEquals(errortext,"Book name is required");
+
+        //<span class="data-table-module__WJUPia__fieldError" data-testid="add-author-error">Author is required</span>
+        String errortext2=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@data-testid='add-author-error']"))).getText();
+        Assert.assertEquals(errortext2,"Author is required");
+        System.out.println(errortext2);
+
+        driver.quit();
+    }
+}
+//Click [data-testid='btn-add-book']
+//Leave Book Name and Author blank
+//Click [data-testid='add-dialog-save']
+//Assert [data-testid='add-name-error'] is visible
+//Assert [data-testid='add-author-error'] is visible
+//Assert dialog is still open (no premature close)

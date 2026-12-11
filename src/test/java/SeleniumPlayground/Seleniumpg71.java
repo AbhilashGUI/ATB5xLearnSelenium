@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg71 {
 
@@ -103,6 +108,36 @@ public class Seleniumpg71 {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+
+        driver.quit();
+    }
+
+
+    @Test
+    @Description("Verify find the row for the author and click on edit")
+    public void authofrow()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/data-table");
+        driver.manage().window().maximize();
+
+        //XPath: //tr[td[normalize-space()='George Orwell']]//button[@data-testid='btn-edit-book']
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<button type="button" class="data-table-module__WJUPia__pgBtn data-table-module__WJUPia__pgBtnActive" data-testid="pagination-page-2" aria-label="Page 2" aria-current="page">2</button>
+
+        WebElement page2=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='pagination-page-2']")));
+        page2.click();
+
+
+        //<tr data-testid="book-row" data-book-id="book-006" data-genre="dystopian" class="data-table-module__WJUPia__tr"><td data-col="sr-no" data-testid="cell-sr-no" class="data-table-module__WJUPia__td">6</td><td data-col="book-name" class="data-table-module__WJUPia__td">1984</td><td data-col="book-genre" data-genre-value="Dystopian" class="data-table-module__WJUPia__td"><span class="data-table-module__WJUPia__genreBadge data-table-module__WJUPia__genre-dystopian" data-testid="genre-badge">Dystopian</span></td><td data-col="book-author" class="data-table-module__WJUPia__td">George Orwell</td>
+        WebElement findrow=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//tr[@data-testid='book-row'][td[@data-col='book-author'and normalize-space()='George Orwell']]")));
+
+        System.out.println("Author row found: "+findrow.getText());
+
+        WebElement editbutton=findrow.findElement(By.xpath(".//button[@data-testid='btn-edit-book']"));
+
+        editbutton.click();
 
         driver.quit();
     }

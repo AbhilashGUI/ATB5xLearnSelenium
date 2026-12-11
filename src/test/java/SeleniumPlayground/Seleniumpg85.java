@@ -6,8 +6,14 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.io.File;
+import java.time.Duration;
 
 public class Seleniumpg85 {
 
@@ -59,6 +65,38 @@ public class Seleniumpg85 {
         WebElement messagecheck=driver.findElement(By.id("result-s07"));
         Assert.assertEquals(messagecheck.getText(),"Hidden input received: \"Form8.pdf\"");
 
+        driver.quit();
+    }
+
+
+    @Test
+    @Description("Verify the hint based scenario")
+    public void custombutton()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/file-upload");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        String filepath="C:\\Users\\Abhilash Sharma\\OneDrive\\Desktop\\Downloads\\Form8.pdf";
+
+        File file=new File(filepath);
+        Assert.assertTrue(file.exists(),"file does not exist in the specified path");
+
+
+
+        //<div data-testid="fu-hidden-zone" class="file-upload-module__y8OjNq__hiddenZone"><p class="text-[11px] text-muted-foreground">The styled button triggers a visually hidden<!-- --> <code>input[type="file"]</code>. The input has<!-- --> <strong>no</strong> <code>data-testid</code>. Target via:<!-- --> <code>[data-testid="fu-hidden-zone"] input[type="file"]</code>.</p><input type="file" style="display:none" aria-hidden="true" tabindex="-1"><button type="button" data-testid="fu-custom-btn" class="file-upload-module__y8OjNq__customUploadBtn">📎 Choose File</button><div class="file-upload-module__y8OjNq__filenameDisplay"><span class="file-upload-module__y8OjNq__fileListIcon">📄</span><span>Resume_Abhilash.pdf</span></div></div>
+
+        WebElement hiddeninput=wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//*[@data-testid='fu-hidden-zone']//input[@type='file']")));
+        hiddeninput.sendKeys(filepath);
+
+        //<span class="file-upload-module__y8OjNq__fileListIcon">📄</span>
+        //<span>Resume_Abhilash.pdf</span>
+        WebElement filename=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@data-testid='fu-hidden-zone']//div[contains(@class,'file')]/span[2]")));
+
+        Assert.assertTrue(filename.isDisplayed());
+        System.out.println(filename.getText());
         driver.quit();
     }
     }

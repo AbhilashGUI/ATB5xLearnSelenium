@@ -7,9 +7,13 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.time.Duration;
 import java.util.List;
 
 
@@ -112,4 +116,46 @@ public class Seleniumpg70 {
         driver.quit();
 
     }
+
+
+
+    @Test
+    @Description("Verify the 5 rows check on each page ")
+    public void rowscheck()
+
+
+    {
+
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/data-table");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<table id="dataTable"
+        WebElement table=wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("dataTable")));
+
+
+
+        //<tr data-testid="book-row" data-book-id="book-001" data-genre="technology" class="data-table-module__WJUPia__tr"><td data-col="sr-no" data-testid="cell-sr-no" class="data-table-module__WJUPia__td">1</td><td data-col="book-name" class="data-table-module__WJUPia__td">The Pragmatic Programmer</td><td data-col="book-genre" data-genre-value="Technology" class="data-table-module__WJUPia__td"><span class="data-table-module__WJUPia__genreBadge data-table-module__WJUPia__genre-technology" data-testid="genre-badge">Technology</span></td><td data-col="book-author" class="data-table-module__WJUPia__td">Andrew Hunt</td><td data-col="book-isbn" class="data-table-module__WJUPia__td data-table-module__WJUPia__isbnCell">ISBN-9780135957059</td><td data-col="book-published" class="data-table-module__WJUPia__td">1999-10-20</td><td data-col="actions" data-testid="cell-actions" class="data-table-module__WJUPia__td data-table-module__WJUPia__actionsCell"><button type="button" data-testid="btn-edit-book" aria-label="Edit The Pragmatic Programmer" data-book-id="book-001" class="data-table-module__WJUPia__btnEdit">Edit</button><button type="button" aria-label="Delete The Pragmatic Programmer" data-book-id="book-001" class="data-table-module__WJUPia__btnDelete">Delete</button></td></tr>
+        //<tbody data-testid="table-body"><tr data-testid="book-row" data-book-id="book-001" data-genre="technology" class="data-table-module__WJUPia__tr">
+        List<WebElement> rows=table.findElements(By.xpath(".//tbody[@data-testid='table-body']/tr"));
+
+        int actualcount= rows.size();
+
+        System.out.println("Total visible rows: "+actualcount);
+
+        //<span class="data-table-module__WJUPia__pgRowCount" data-testid="row-count" aria-live="polite">26<!-- --> <!-- -->books<!-- --> — page 1 of 6</span>
+        WebElement rowcount=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@data-testid='row-count']")));
+        System.out.println("Row count:"+rowcount.getText());
+
+        Assert.assertTrue(rowcount.getText().contains("25 books"),"row count message should contain 25 books");
+        driver.quit();
+
+
+
+
+
+    }
+
 }

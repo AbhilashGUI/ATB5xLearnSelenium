@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg66 {
 
@@ -65,6 +70,45 @@ public class Seleniumpg66 {
         Assert.assertEquals(errormessage.getText(), "Please select at least one interest.");
         System.out.println(errormessage.getText());
 
+        driver.quit();
+    }
+
+    @Test
+    @Description("Verify the hint based scenario")
+    public void interestform()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/forms");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<input id="interest-playwright" data-testid="checkbox-interest-playwright" data-interest="playwright" class="forms-module__ZLwUJq__checkboxInput" type="checkbox" value="playwright" name="interests">
+        WebElement checkbox=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@data-testid='checkbox-interest-playwright']")));
+        checkbox.click();
+
+        //<button id="interestsSubmitBtn" type="submit" data-testid="btn-interests-submit" class="forms-module__ZLwUJq__submitBtn">Save Interests</button>
+        WebElement savebutton=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='btn-interests-submit']")));
+        savebutton.click();
+
+        //<button type="button" data-testid="btn-interests-reset" class="forms-module__ZLwUJq__resetBtn">Reset</button>
+        WebElement resetbutton=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='btn-interests-reset']")));
+        resetbutton.click();
+
+        //<input id="interest-playwright" data-testid="checkbox-interest-playwright" data-interest="playwright" class="forms-module__ZLwUJq__checkboxInput" type="checkbox" value="playwright" name="interests">
+
+        WebElement checkboxafterreset=wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//input[@data-testid='checkbox-interest-playwright']")));
+
+        Assert.assertTrue(checkboxafterreset.isEnabled());
+
+        //<button id="interestsSubmitBtn" type="submit" data-testid="btn-interests-submit" class="forms-module__ZLwUJq__submitBtn">Save Interests</button>
+        WebElement savebutton2=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='btn-interests-submit']")));
+        savebutton2.click();
+
+        //<p class="forms-module__ZLwUJq__errorMsg" role="alert">Please select at least one interest.</p>
+        WebElement errortext=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[contains(text(),'select at least')]")));
+        System.out.println(errortext.getText());
+        Assert.assertEquals(errortext.getText(),"Please select at least one interest.");
         driver.quit();
     }
 }

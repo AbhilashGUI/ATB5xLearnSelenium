@@ -7,8 +7,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg89 {
 
@@ -94,43 +98,37 @@ public class Seleniumpg89 {
 
 
          @Test
-         @Description("Verify the same scenario in different browser")
-         public void backtoorigin() throws InterruptedException {
+         @Description("Verify the hint based scenario")
+         public void backtoorigintab()
+         {
              WebDriver driver=new FirefoxDriver();
              driver.get("https://qaplayground.com/practice/tabs-windows");
              driver.manage().window().maximize();
 
+             WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
              String Mainwindow=driver.getWindowHandle();
 
              //<a id="tw-open-and-return" data-testid="tw-open-and-return" href="/practice/tabs-windows" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1.5 rounded-md border border-input bg-background px-3 text-xs font-medium shadow-sm transition-colors hover:bg-accent">↗ Open New Tab</a>
-             WebElement newtab=driver.findElement(By.id("tw-open-and-return"));
-             newtab.click();
+             WebElement openandreturntab=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@data-testid='tw-open-and-return']")));
+             openandreturntab.click();
 
-             for (String NextWindow: driver.getWindowHandles())
+             wait.until(ExpectedConditions.numberOfWindowsToBe(2));
+
+             for (String secondarywindow: driver.getWindowHandles())
              {
-                 if (!NextWindow.equals(Mainwindow))
+                 if (!secondarywindow.equals(Mainwindow))
                  {
-                     driver.switchTo().window(NextWindow);
+                     driver.switchTo().window(secondarywindow);
                      break;
                  }
              }
 
-             //<button type="button" class="inline-flex items-center justify-center gap-1.5 h-8 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring cursor-pointer border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground">← Mark as Returned</button>
 
-             WebElement returnback=driver.findElement(By.xpath("//button[normalize-space()='← Mark as Returned']"));
-             returnback.click();
-
+             Assert.assertNotEquals(driver.getWindowHandle(),Mainwindow,"New tab was not opened");
              driver.switchTo().window(Mainwindow);
-
-             Thread.sleep(2000);
-
-             //<span id="result-s03" data-testid="result-s03" class="flex min-h-8 min-w-[220px] flex-1 items-center rounded-[6px] border px-2.5 py-1.5 font-[family-name:var(--font-ibm-plex-mono)] text-[12.5px] transition-colors max-sm:min-w-full border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_8%,transparent)] text-[var(--success-readable)]">Switched back to original tab ✓</span>
-             WebElement messagecheck=driver.findElement(By.xpath("//span[@data-testid='result-s03']"));
-             System.out.println(messagecheck.getText());
-
+             Assert.assertEquals(driver.getWindowHandle(),Mainwindow,"New tab was not opened");
+             System.out.println("Successfully returned to original tab");
              driver.quit();
-
-
 
          }
 

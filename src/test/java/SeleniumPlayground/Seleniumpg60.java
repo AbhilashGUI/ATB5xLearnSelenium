@@ -6,8 +6,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg60 {
 
@@ -71,6 +76,23 @@ public class Seleniumpg60 {
 
     }
 
+    @Test
+    @Description("Verify disable date check in firefox browser")
+    public void disabledatecheck() {
+        WebDriver driver = new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/date-picker");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+        //<input id="dp-constrained-input" data-testid="dp-constrained-input" min="2025-06-01" max="2025-12-31" data-min="2025-06-01" data-max="2025-12-31" class="h-9 w-fit rounded-md border border-input bg-background px-3 text-sm shadow-sm focus:ring-1 focus:ring-ring focus:outline-none" type="date">
+        WebElement daterangeexceed=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@id='dp-constrained-input']")));
+        daterangeexceed.sendKeys("2026-12-31");
+
+        WebElement messagecheck=wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("result-s05")));
+        System.out.println(messagecheck.getText());
+        Assert.assertEquals(messagecheck.getText(),"Invalid: 2026-12-31 is out of range");
+        driver.quit();
+    }
 
 
 }

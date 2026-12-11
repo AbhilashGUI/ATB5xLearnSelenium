@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -16,45 +17,68 @@ import java.time.Duration;
 public class Seleniumpg95 {
 
     @Test
-    @Description("Verify the iframes")
-    public void MultipleIframes() {
+    @Description("Verify the iFrames")
+    public void Basiciframe() {
         WebDriver driver = new EdgeDriver();
         driver.get("https://qaplayground.com/practice/iframes");
         driver.manage().window().maximize();
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        //name="frame-one"
-        WebElement iframe1 = wait.until(ExpectedConditions.presenceOfElementLocated(By.name("frame-one")));
-        driver.switchTo().frame(iframe1);
+        WebElement iframe = wait.until(ExpectedConditions.presenceOfElementLocated(By.name("basic-frame")));
+        driver.switchTo().frame(iframe);
 
-        //<button id="f1-action-btn" data-testid="iframe-f1-action-btn" type="button" onclick="act()">
-        //    Click Me
-        //  </button>
 
-        WebElement button1 = wait.until(ExpectedConditions.elementToBeClickable(By.id("f1-action-btn")));
-        button1.click();
+        //<input type="text" id="iframe-name-input" data-testid="iframe-name-input" name="name" placeholder="Enter your name" autocomplete="off">
+        WebElement inputfield = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("iframe-name-input")));
+        inputfield.sendKeys("Abhilash");
 
-        //<p id="f1-result" class="done">Frame One clicked ✓</p>
-        WebElement result1 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[text()='Frame One clicked ✓']")));
-        System.out.println(result1.getText());
-        Assert.assertEquals(result1.getText(), "Frame One clicked ✓");
-        driver.switchTo().defaultContent();
+        //<button id="iframe-submit-btn" data-testid="iframe-submit-btn" type="button" onclick="handleSubmit()">Submit</button>
 
-        //name="frame-two"
-        WebElement iframe2 = wait.until(ExpectedConditions.presenceOfElementLocated(By.name("frame-two")));
-        driver.switchTo().frame(iframe2);
+        WebElement submitbutton = wait.until(ExpectedConditions.elementToBeClickable(By.id("iframe-submit-btn")));
+        submitbutton.click();
 
-        //<button id="f2-action-btn" name="frame-two-action" type="button" aria-label="Activate Frame Two" onclick="act()">
-        //    Activate
-        //  </button>
-        WebElement button2 = wait.until(ExpectedConditions.elementToBeClickable(By.id("f2-action-btn")));
-        button2.click();
+        //<p id="result" class="success">Hello, Abhilash!</p>
+       WebElement result=driver.findElement(By.id("result"));
+       System.out.println(result.getText());
+       Assert.assertEquals(result.getText(),"Hello, Abhilash!");
 
-        //<p id="f2-result" class="done">Frame Two activated ✓</p>
-        WebElement result2 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[text()='Frame Two activated ✓']")));
-        System.out.println(result2.getText());
-        Assert.assertEquals(result2.getText(), "Frame Two activated ✓");
+       driver.switchTo().defaultContent();
+
+       driver.quit();
+    }
+
+
+    @Test
+    @Description("Verify the same scenario in the different browser")
+    public void basiciframe(){
+
+        WebDriver driver=new ChromeDriver();
+        driver.get("https://qaplayground.com/practice/iframes");
+        driver.manage().window().maximize();
+
+        //data-testid="iframe-basic"
+        WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
+
+        WebElement iframe=wait.until(ExpectedConditions.presenceOfElementLocated(By.name("basic-frame")));
+        driver.switchTo().frame(iframe);
+
+        //<input type="text" id="iframe-name-input" data-testid="iframe-name-input" name="name" placeholder="Enter your name" autocomplete="off">
+        WebElement inputfield=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@placeholder='Enter your name']")));
+        inputfield.sendKeys("Vicky");
+
+        //<button id="iframe-submit-btn" data-testid="iframe-submit-btn" type="button" onclick="handleSubmit()">
+        //      Submit
+        //    </button>
+
+        WebElement submitbutton=wait.until(ExpectedConditions.elementToBeClickable(By.id("iframe-submit-btn")));
+        submitbutton.click();
+
+        //<p id="result" class="success">Hello, Vicky!</p>
+        WebElement result=driver.findElement(By.id("result"));
+        System.out.println(result.getText());
+        Assert.assertTrue(result.isDisplayed());
+
         driver.switchTo().defaultContent();
 
         driver.quit();
@@ -63,48 +87,41 @@ public class Seleniumpg95 {
 
 
     @Test
-    @Description("Verified the same in different browser")
-    public void excludingtheframe3() {
-        WebDriver driver = new ChromeDriver();
+    @Description("Verify the hint based scenario")
+    public void iframewithfillandsubmit()
+    {
+        WebDriver driver=new FirefoxDriver();
         driver.get("https://qaplayground.com/practice/iframes");
         driver.manage().window().maximize();
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
 
-        //name="frame-one"
-        WebElement iframe1 = wait.until(ExpectedConditions.presenceOfElementLocated(By.name("frame-one")));
-        driver.switchTo().frame(iframe1);
+        //name="basic-frame"
+        WebElement iframe=wait.until(ExpectedConditions.presenceOfElementLocated(By.name("basic-frame")));
+        driver.switchTo().frame(iframe);
 
-        //<button id="f1-action-btn" data-testid="iframe-f1-action-btn" type="button" onclick="act()">
-        //    Click Me
+        //<input type="text" id="iframe-name-input" data-testid="iframe-name-input" name="name" placeholder="Enter your name" autocomplete="off">
+        WebElement inputbox=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@data-testid='iframe-name-input']")));
+        inputbox.sendKeys("Tegimpu");
 
-        WebElement clickmebutton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='iframe-f1-action-btn']")));
-        clickmebutton.click();
+        //<button id="iframe-submit-btn" data-testid="iframe-submit-btn" type="button" onclick="handleSubmit()">
+        //      Submit
+        //    </button>
+
+        WebElement submitbutton=wait.until(ExpectedConditions.elementToBeClickable(By.id("iframe-submit-btn")));
+        submitbutton.click();
+
+
+        //<p id="result" class="success">Hello, Tegimpu!</p>
+
+        WebElement result=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[@id='result']")));
+        String actualmessage=result.getText();
+        Assert.assertEquals(actualmessage,"Hello, Tegimpu!");
 
         driver.switchTo().defaultContent();
-
-
-//name="frame-two"
-        WebElement iframe2 = wait.until(ExpectedConditions.presenceOfElementLocated(By.name("frame-two")));
-        driver.switchTo().frame(iframe2);
-
-        //<button id="f2-action-btn" name="frame-two-action" type="button" aria-label="Activate Frame Two" onclick="act()">
-        //    Activate
-        //  </button>
-
-        WebElement Activatebutton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@aria-label='Activate Frame Two']")));
-        Activatebutton.click();
-
-
-        //<p id="f2-result" class="done">Frame Two activated ✓</p>
-
-        WebElement result2 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("done")));
-        System.out.println(result2.getText());
-        Assert.assertTrue(result2.isDisplayed());
-
         driver.quit();
 
 
     }
-}
 
+}

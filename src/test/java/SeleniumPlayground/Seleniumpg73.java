@@ -7,8 +7,13 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.time.Duration;
 import java.util.List;
 
 public class Seleniumpg73 {
@@ -107,5 +112,46 @@ public class Seleniumpg73 {
 
 
     }
+
+
+
+    @Test
+    @Description("Verify using the filter")
+    public void usingfilter()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/data-table");
+        driver.manage().window().maximize();
+
+
+
+    //<select id="genre-filter-select" data-testid="genre-filter" aria-label="Filter by genre" class="data-table-module__WJUPia__filterSelect"><option value="All">All Genres</option><option value="Technology">Technology</option><option value="Fantasy">Fantasy</option><option value="Science Fiction">Science Fiction</option><option value="Dystopian">Dystopian</option><option value="Fiction">Fiction</option><option value="Non-Fiction">Non-Fiction</option></select>
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        WebElement genrefilter=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//select[@data-testid='genre-filter']")));
+        Select filter=new Select(genrefilter);
+        filter.selectByIndex(1);
+
+        //<td data-col="book-genre" data-genre-value="Technology" class="data-table-module__WJUPia__td"><span class="data-table-module__WJUPia__genreBadge data-table-module__WJUPia__genre-technology" data-testid="genre-badge">Technology</span></td>
+
+        List<WebElement> genrecells=wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//td[@data-col='book-genre']")));
+
+
+        for (WebElement cell:genrecells)
+        {
+            String genre=cell.getText();
+            System.out.println("Genre: "+genre);
+            Assert.assertTrue(genre.equals("Technology"),"Unexpected genre found: "+genre);
+        }
+
+        List<WebElement> otherGenreRows = driver.findElements(By.xpath("//tr[@data-testid='book-row'][td[@data-col='book-genre' and normalize-space()!='Technology']]"));
+
+        Assert.assertTrue(otherGenreRows.isEmpty(), "Rows from other genres are still present.");
+        driver.quit();
+
+    }
+
+
+
 
 }

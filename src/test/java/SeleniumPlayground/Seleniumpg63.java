@@ -7,8 +7,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg63 {
 
@@ -167,15 +171,44 @@ public class Seleniumpg63 {
         Reset.click();
         Thread.sleep(2000);
 
-//<span id="loginEmailError" data-testid="error-login-email" class="forms-module__ZLwUJq__errorMsg" role="alert">Email is required.</span>
-        WebElement errormessage = driver.findElement(By.xpath("//span[@id='loginEmailError']"));
-        System.out.println(errormessage.getText());
+        driver.quit();
 
-        //<span id="loginPasswordError" data-testid="error-login-password" class="forms-module__ZLwUJq__errorMsg" role="alert">Password is required.</span>
-        WebElement errormessage2 = driver.findElement(By.xpath("//span[@id='loginPasswordError']"));
-        System.out.println(errormessage2.getText());
+    }
+
+    @Test
+    @Description("Verify the hint based scenario")
+    public void validcheck()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/forms");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<input id="login-email" placeholder="you@example.com" data-testid="input-login-email" class="forms-module__ZLwUJq__input " aria-required="true" type="email" value="" name="email" data-gtm-form-interact-field-id="0">
+
+        WebElement emailinput=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@data-testid='input-login-email']")));
+        emailinput.sendKeys("test@gmail.com");
+
+
+        //<input id="login-password" placeholder="Enter password" class="forms-module__ZLwUJq__input " aria-required="true" type="password" value="" name="password" data-gtm-form-interact-field-id="1">
+
+        WebElement emailpassword=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@id='login-password']")));
+        emailpassword.sendKeys("testcheck");
+
+
+        //<button id="loginSubmitBtn" type="submit" data-testid="btn-login-submit" class="forms-module__ZLwUJq__submitBtn">Login</button>
+        WebElement loginbutton=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='btn-login-submit']")));
+        loginbutton.click();
+
+        //<div id="loginResult" data-testid="result-login" class="forms-module__ZLwUJq__successBanner" role="alert">Login successful! Welcome, Abhilash@gmail.com.</div>
+        WebElement messagecheck=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@data-testid='result-login']")));
+        System.out.println(messagecheck.getText());
+
+        Assert.assertEquals(messagecheck.getText(),"Login successful! Welcome, test@gmail.com.");
 
         driver.quit();
+
 
     }
 }

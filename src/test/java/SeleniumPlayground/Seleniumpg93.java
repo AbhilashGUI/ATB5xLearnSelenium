@@ -4,8 +4,6 @@ import io.qameta.allure.Description;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -17,107 +15,39 @@ import java.time.Duration;
 public class Seleniumpg93 {
 
     @Test
-    @Description("Verify the iFrames")
-    public void Basiciframe() {
-        WebDriver driver = new EdgeDriver();
-        driver.get("https://qaplayground.com/practice/iframes");
-        driver.manage().window().maximize();
-
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
-        WebElement iframe = wait.until(ExpectedConditions.presenceOfElementLocated(By.name("basic-frame")));
-        driver.switchTo().frame(iframe);
-
-
-        //<input type="text" id="iframe-name-input" data-testid="iframe-name-input" name="name" placeholder="Enter your name" autocomplete="off">
-        WebElement inputfield = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("iframe-name-input")));
-        inputfield.sendKeys("Abhilash");
-
-        //<button id="iframe-submit-btn" data-testid="iframe-submit-btn" type="button" onclick="handleSubmit()">Submit</button>
-
-        WebElement submitbutton = wait.until(ExpectedConditions.elementToBeClickable(By.id("iframe-submit-btn")));
-        submitbutton.click();
-
-        //<p id="result" class="success">Hello, Abhilash!</p>
-       WebElement result=driver.findElement(By.id("result"));
-       System.out.println(result.getText());
-       Assert.assertEquals(result.getText(),"Hello, Abhilash!");
-
-       driver.switchTo().defaultContent();
-
-       driver.quit();
-    }
-
-
-    @Test
-    @Description("Verify the same scenario in the different browser")
-    public void basiciframe(){
-
-        WebDriver driver=new ChromeDriver();
-        driver.get("https://qaplayground.com/practice/iframes");
-        driver.manage().window().maximize();
-
-        //data-testid="iframe-basic"
-        WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
-
-        WebElement iframe=wait.until(ExpectedConditions.presenceOfElementLocated(By.name("basic-frame")));
-        driver.switchTo().frame(iframe);
-
-        //<input type="text" id="iframe-name-input" data-testid="iframe-name-input" name="name" placeholder="Enter your name" autocomplete="off">
-        WebElement inputfield=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@placeholder='Enter your name']")));
-        inputfield.sendKeys("Vicky");
-
-        //<button id="iframe-submit-btn" data-testid="iframe-submit-btn" type="button" onclick="handleSubmit()">
-        //      Submit
-        //    </button>
-
-        WebElement submitbutton=wait.until(ExpectedConditions.elementToBeClickable(By.id("iframe-submit-btn")));
-        submitbutton.click();
-
-        //<p id="result" class="success">Hello, Vicky!</p>
-        WebElement result=driver.findElement(By.id("result"));
-        System.out.println(result.getText());
-        Assert.assertTrue(result.isDisplayed());
-
-        driver.switchTo().defaultContent();
-
-        driver.quit();
-
-    }
-    @Test
-    @Description("Verify the same scenario in different browser")
-    public void iframe()
+    @Description("Verify the hint based scenario")
+    public void siblingtabbuttons()
     {
         WebDriver driver=new FirefoxDriver();
-        driver.get("https://qaplayground.com/practice/iframes");
+        driver.get("https://qaplayground.com/practice/tabs-windows");
         driver.manage().window().maximize();
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+        String originalwindow=driver.getWindowHandle();
 
-        WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
+        //<div data-testid="tw-sibling-panel" class="tabs-windows-module__PCTPzW__siblingPanel"><p class="tabs-windows-module__PCTPzW__siblingPanelLabel">Tab Launcher Panel</p><button type="button" aria-label="Open Tab A" class="inline-flex h-8 w-fit items-center gap-1.5 rounded-md border border-input bg-background px-3 text-xs font-medium transition-colors hover:bg-accent">↗ Open Tab A</button><button type="button" aria-label="Open Tab B" class="inline-flex h-8 w-fit items-center gap-1.5 rounded-md border border-input bg-background px-3 text-xs font-medium transition-colors hover:bg-accent">↗ Open Tab B</button><button type="button" aria-label="Open Tab C" class="inline-flex h-8 w-fit items-center gap-1.5 rounded-md border border-input bg-background px-3 text-xs font-medium transition-colors hover:bg-accent">↗ Open Tab C</button></div>
+        WebElement panel=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@data-testid='tw-sibling-panel']//button[normalize-space()='↗ Open Tab B']")));
+        panel.click();
 
-        //name="basic-frame"
-        WebElement iframe=wait.until(ExpectedConditions.presenceOfElementLocated(By.name("basic-frame")));
-        driver.switchTo().frame(iframe);
-
-        //<input type="text" id="iframe-name-input" data-testid="iframe-name-input" name="name" placeholder="Enter your name" autocomplete="off">
-        WebElement inputbox=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@data-testid='iframe-name-input']")));
-        inputbox.sendKeys("Tegimpu");
-
-        //<button id="iframe-submit-btn" data-testid="iframe-submit-btn" type="button" onclick="handleSubmit()">
-        //      Submit
-        //    </button>
-
-        WebElement submitbutton=wait.until(ExpectedConditions.elementToBeClickable(By.id("iframe-submit-btn")));
-        submitbutton.click();
+        wait.until(ExpectedConditions.numberOfWindowsToBe(2));
 
 
-        //<p id="result" class="success">Hello, Abhilash!</p>
+        for (String newtab:driver.getWindowHandles())
+        {
+            if (!newtab.equals(originalwindow))
+            {
+                driver.switchTo().window(newtab);
+                break;
+            }
+        }
+        Assert.assertNotEquals(driver.getWindowHandles(),originalwindow,"New tab was not opened");
 
-        WebElement result=driver.findElement(By.id("result"));
-        System.out.println(result.getText());
-        Assert.assertTrue(result.isEnabled());
+        driver.close();
+        driver.switchTo().window(originalwindow);
 
+        //<span id="result-s07" data-testid="result-s07" class="flex min-h-8 min-w-[220px] flex-1 items-center rounded-[6px] border px-2.5 py-1.5 font-[family-name:var(--font-ibm-plex-mono)] text-[12.5px] transition-colors max-sm:min-w-full border-[color-mix(in_srgb,var(--success)_25%,transparent)] bg-[color-mix(in_srgb,var(--success)_8%,transparent)] text-[var(--success-readable)]">Open Tab B opened via sibling locator</span>
+        WebElement result=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@data-testid='result-s07']")));
+        String message= result.getText();
+        Assert.assertEquals(message,"Open Tab B opened via sibling locator");
         driver.quit();
-
-
     }
 }

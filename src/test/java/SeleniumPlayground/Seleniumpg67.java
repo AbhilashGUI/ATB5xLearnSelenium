@@ -1,11 +1,18 @@
 package SeleniumPlayground;
 
 import io.qameta.allure.Description;
+import org.apache.commons.math3.analysis.function.Exp;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class Seleniumpg67 {
 
@@ -136,6 +143,47 @@ public class Seleniumpg67 {
         System.out.println(errormessage.getText());
 
         driver.quit();
+
+    }
+
+
+    @Test
+    @Description("Verify the account setup form")
+    public void accountsetup()
+    {
+        WebDriver driver=new FirefoxDriver();
+        driver.get("https://qaplayground.com/practice/forms");
+        driver.manage().window().maximize();
+
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        //<input id="password" type="password" placeholder="Min. 6 characters" data-testid="input-password" class="forms-module__ZLwUJq__input " aria-required="true" autocomplete="new-password" name="password" value="">
+        WebElement password=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@data-testid='input-password']")));
+        password.sendKeys("Testcheck");
+
+        //<input id="confirmPassword" type="password" placeholder="Re-enter password" data-testid="input-confirm-password" class="forms-module__ZLwUJq__input " aria-required="true" autocomplete="new-password" name="confirmPassword" value="">
+        WebElement confirmpassword=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@data-testid='input-confirm-password']")));
+        confirmpassword.sendKeys("testcheck");
+
+        //<input id="terms" type="checkbox" data-testid="checkbox-terms" class="forms-module__ZLwUJq__checkboxInput" name="terms">
+        WebElement checkbox=wait.until(ExpectedConditions.elementToBeClickable(By.id("terms")));
+        checkbox.click();
+
+        //<button id="submitFormBtn" type="submit" data-testid="submit-form-btn" data-cta="submit" class="forms-module__ZLwUJq__submitBtn">Submit</button>
+        WebElement submitbutton=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-testid='submit-form-btn']")));
+        submitbutton.click();
+
+        //<span id="confirmPasswordError" data-testid="error-confirm-password" class="forms-module__ZLwUJq__errorMsg" role="alert">Passwords do not match.</span>
+        WebElement errortext=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@data-testid='error-confirm-password']" )));
+        String error=errortext.getText();
+        System.out.println(error);
+        Assert.assertEquals(error,"Passwords do not match.");
+        driver.quit();
+
+
+
+
+
 
     }
 
