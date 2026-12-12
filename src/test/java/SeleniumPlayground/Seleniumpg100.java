@@ -1,10 +1,10 @@
-package SeleniumPlayground;
+package  SeleniumPlayground;
 
 import io.qameta.allure.Description;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -15,16 +15,14 @@ import java.time.Duration;
 public class Seleniumpg100 {
 
     @Test
-    @Description("Verify the iFrames")
-    public void FormValidationInsideiframe()
+    @Description("Verify the hint based scenario")
+    public void formvalidationinsideiframe()
     {
-        WebDriver driver=new ChromeDriver();
+        WebDriver driver=new FirefoxDriver();
         driver.get("https://qaplayground.com/practice/iframes");
         driver.manage().window().maximize();
 
         WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
-
-        //name="validation-frame"
 
         WebElement iframe=wait.until(ExpectedConditions.presenceOfElementLocated(By.name("validation-frame")));
         driver.switchTo().frame(iframe);
@@ -56,5 +54,6 @@ public class Seleniumpg100 {
         Assert.assertTrue(result.isDisplayed(),"working as expected");
         driver.switchTo().defaultContent();
         driver.quit();
+
     }
 }
